@@ -265,7 +265,7 @@ namespace Renderer
 		SDL_GL_SetAttribute(SDL_GL_RED_SIZE,           8);
 		SDL_GL_SetAttribute(SDL_GL_GREEN_SIZE,         8);
 		SDL_GL_SetAttribute(SDL_GL_BLUE_SIZE,          8);
-		SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE,        24);
+		SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE,         0); // BTV9: interface 2D, economiza ~8 MB em 1080p
 		SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER,       1);
 		SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
 
@@ -605,7 +605,7 @@ namespace Renderer
 			GL_CHECK_ERROR(glViewport(0, 0, getScreenWidth(), getScreenHeight()));
 		}
 		setProjection(directSavedProjection);
-		GL_CHECK_ERROR(glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT));
+		GL_CHECK_ERROR(glClear(GL_COLOR_BUFFER_BIT));
 
 	} // endDirectDraw
 
@@ -615,7 +615,7 @@ namespace Renderer
 			presentPixelBuffer();
 		else
 			SDL_GL_SwapWindow(getSDLWindow());
-		GL_CHECK_ERROR(glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT));
+		GL_CHECK_ERROR(glClear(GL_COLOR_BUFFER_BIT));
 
 	} // swapBuffers
 

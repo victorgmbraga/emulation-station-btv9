@@ -36,7 +36,9 @@ jobs:
       - name: Compilar
         run: |
           mkdir -p build && cd build
-          cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_MESA_GLES=On -DGLSystem="Embedded OpenGL"
+          cmake .. -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_FLAGS="-mcpu=cortex-a53" -DCMAKE_CXX_FLAGS="-mcpu=cortex-a53" \
+            -DUSE_MESA_GLES=On -DGLSystem="Embedded OpenGL"
           make -j"$(nproc)"
 
       - name: Empacotar

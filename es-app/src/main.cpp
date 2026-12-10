@@ -417,9 +417,15 @@ int main(int argc, char* argv[])
 	while(running)
 	{
 		SDL_Event event;
-		bool ps_standby = PowerSaver::getState() && (int) SDL_GetTicks() - ps_time > PowerSaver::getMode();
+		// BTV9: fora de menus/popups, entra em repouso após 3 s sem entrada:
+		// 0 fps em listas estáticas ou tela escurecida, e 12 fps no carrossel (ritmo do ícone girando).
+		bool ps_standby = PowerSaver::getState() && window.getGuiStackSize() == 1 &&
+			(int) SDL_GetTicks() - ps_time > PowerSaver::getMode();
+		bool carousel_idle = ps_standby && !PowerSaver::isScreenSaverActive() &&
+			ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT;
+		int ps_timeout = carousel_idle ? 83 : PowerSaver::getTimeout();
 
-		if(ps_standby ? SDL_WaitEventTimeout(&event, PowerSaver::getTimeout()) : SDL_PollEvent(&event))
+		if(ps_standby ? SDL_WaitEventTimeout(&event, ps_timeout) : SDL_PollEvent(&event))
 		{
 			do
 			{
@@ -437,7 +443,7 @@ int main(int argc, char* argv[])
 			// reset counter
 			ps_time = SDL_GetTicks();
 		}
-		else if (ps_standby)
+		else if (ps_standby && !carousel_idle)
 		{
 			// If exitting SDL_WaitEventTimeout due to timeout. Trail considering
 			// timeout as an event

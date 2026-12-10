@@ -303,7 +303,7 @@ void Settings::applyFixed()
 	mBoolMap["MoveCarousel"]          = false;
 	mBoolMap["QuickSystemSelect"]     = false;
 	mBoolMap["ShowHelpPrompts"]       = true;
-	mStringMap["PowerSaverMode"]      = "disabled";
+	mStringMap["PowerSaverMode"]      = "enhanced";
 	mStringMap["AudioCard"]           = "default";
 	mStringMap["AudioDevice"]         = "Master";
 	mBoolMap["EnableSounds"]          = false;
