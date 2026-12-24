@@ -286,6 +286,28 @@ void onExit()
 	Log::close();
 }
 
+// BTV9: em KMS/DRM a SDL2 não tem espera por eventos: SDL_WaitEventTimeout consulta todos os dispositivos a cada 1 ms
+// (~17% de um núcleo com o menu parado). Consultar a cada 10 ms não se percebe no controle.
+// timeout em ms; negativo espera para sempre.
+static int waitEventIdle(SDL_Event* event, int timeout)
+{
+	const Uint32 start = SDL_GetTicks();
+	while(!SDL_PollEvent(event))
+	{
+		int delay = 10;
+		if(timeout >= 0)
+		{
+			const int left = timeout - (int) (SDL_GetTicks() - start);
+			if(left <= 0)
+				return 0;
+			if(left < delay)
+				delay = left;
+		}
+		SDL_Delay(delay);
+	}
+	return 1;
+}
+
 int main(int argc, char* argv[])
 {
 	std::locale::global(std::locale("C"));
@@ -427,7 +449,7 @@ int main(int argc, char* argv[])
 		// na vitrine nada gira: 1 quadro por segundo basta para o relógio
 		int ps_timeout = carousel_idle ? (Vitrine::ativa() ? 1000 : 83) : PowerSaver::getTimeout();
 
-		if(ps_standby ? SDL_WaitEventTimeout(&event, ps_timeout) : SDL_PollEvent(&event))
+		if(ps_standby ? waitEventIdle(&event, ps_timeout) : SDL_PollEvent(&event))
 		{
 			do
 			{
