@@ -20,5 +20,6 @@ enum QuitMode
 int runSystemCommand(const std::string& cmd_utf8); // run a utf-8 encoded in the shell (requires wstring conversion on Windows)
 int quitES(QuitMode mode = QuitMode::QUIT);
 void processQuitMode();
+bool restartRequested(); // BTV9: o systemd só reinicia o ES se ele sair com erro
 
 #endif // ES_CORE_PLATFORM_H

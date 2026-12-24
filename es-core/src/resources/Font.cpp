@@ -238,6 +238,8 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 	// make a new one
 	mTextures.push_back(FontTexture());
 	tex_out = &mTextures.back();
+	if(mSize <= 48)
+		tex_out->textureSize = Vector2i(1024, 256); // BTV9: cabem ~300 letras; 0,5 MB em vez de 2 MB por tamanho
 	tex_out->initTexture();
 
 	bool ok = tex_out->findEmpty(glyphSize, cursor_out);
@@ -563,6 +565,8 @@ std::string Font::wrapText(std::string text, float maxWidth)
 		else // need to cut at last whitespace or lacking that, the previous cursor.
 		{
 			size_t cut = (lastWhiteSpace != 0) ? lastWhiteSpace : Utils::String::prevCursor(text, cursor);
+			if(cut == 0)
+				cut = cursor; // BTV9: letra mais larga que a caixa; sem isto o laço nunca acaba e consome toda a memória
 			out += text.substr(0, cut) + "\n";
 			text.erase(0, cut);
 			lineWidth = 0.0f;

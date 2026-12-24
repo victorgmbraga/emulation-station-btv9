@@ -5,6 +5,7 @@
 #include "guis/GuiMsgBox.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/ProfilingUtil.h"
+#include "views/vitrine/Vitrine.h"
 #include "views/ViewController.h"
 #include "CollectionSystemManager.h"
 #include "EmulationStation.h"
@@ -423,7 +424,8 @@ int main(int argc, char* argv[])
 			(int) SDL_GetTicks() - ps_time > PowerSaver::getMode();
 		bool carousel_idle = ps_standby && !PowerSaver::isScreenSaverActive() &&
 			ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT;
-		int ps_timeout = carousel_idle ? 83 : PowerSaver::getTimeout();
+		// na vitrine nada gira: 1 quadro por segundo basta para o relógio
+		int ps_timeout = carousel_idle ? (Vitrine::ativa() ? 1000 : 83) : PowerSaver::getTimeout();
 
 		if(ps_standby ? SDL_WaitEventTimeout(&event, ps_timeout) : SDL_PollEvent(&event))
 		{
@@ -494,5 +496,5 @@ int main(int argc, char* argv[])
 
 	LOG(LogInfo) << "EmulationStation cleanly shutting down.";
 
-	return 0;
+	return restartRequested() ? 75 : 0; // BTV9: Restart=on-failure no emulationstation.service
 }

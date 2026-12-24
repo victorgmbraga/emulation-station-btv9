@@ -179,6 +179,7 @@ void Settings::setDefaults()
 	mIntMap["WindowHeight"]  = 0;
 	mIntMap["ScreenWidth"]   = 0;
 	mIntMap["ScreenHeight"]  = 0;
+	mStringMap["Interface"] = "classica"; // BTV9: "classica" (carrossel em pixel art) ou "vitrine" (1080p, estilo TV box)
 	mIntMap["PixelHeight"]   = 360; // BTV9: 720p / 2; 0 desliga o modo pixel
 	mIntMap["ScreenOffsetX"] = 0;
 	mIntMap["ScreenOffsetY"] = 0;
@@ -302,7 +303,7 @@ void Settings::applyFixed()
 	mIntMap["SystemSleepTime"]        = 0;
 	mBoolMap["MoveCarousel"]          = false;
 	mBoolMap["QuickSystemSelect"]     = false;
-	mBoolMap["ShowHelpPrompts"]       = true;
+	mBoolMap["ShowHelpPrompts"]       = mStringMap["Interface"] != "vitrine";
 	mStringMap["PowerSaverMode"]      = "enhanced";
 	mStringMap["AudioCard"]           = "default";
 	mStringMap["AudioDevice"]         = "Master";

@@ -1,6 +1,7 @@
 #include "components/ComponentList.h"
 
-#define TOTAL_HORIZONTAL_PADDING_PX 20
+// BTV9: fora do modo pixel o texto fica longe da borda do menu
+#define TOTAL_HORIZONTAL_PADDING_PX (Renderer::isPixelMode() ? 20.0f : Math::round(Renderer::getScreenHeight() * 0.06f))
 
 ComponentList::ComponentList(Window* window) : IList<ComponentListRow, void*>(window, LIST_SCROLL_STYLE_SLOW, LIST_NEVER_LOOP)
 {
@@ -198,7 +199,8 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 		// BTV9: barra somada ao que já foi desenhado: o fundo preto vira 0x3A3D3A
 		// (a mesma barra do tema) e o texto 0xBCBEBC fica quase branco
 		const float selectedRowHeight = getRowHeight(mEntries.at(mCursor).data);
-		Renderer::drawRect(0.0f, mSelectorBarOffset, mSize.x(), selectedRowHeight, 0x3A3D3AFF, 0x3A3D3AFF, false, Renderer::Blend::ONE, Renderer::Blend::ONE);
+		const unsigned int barColor = Renderer::isPixelMode() ? 0x3A3D3AFF : 0x26292EFF;
+		Renderer::drawRect(0.0f, mSelectorBarOffset, mSize.x(), selectedRowHeight, barColor, barColor, false, Renderer::Blend::ONE, Renderer::Blend::ONE);
 
 		for(auto it = drawAfterCursor.cbegin(); it != drawAfterCursor.cend(); it++)
 			(*it)->render(trans);
@@ -226,6 +228,8 @@ float ComponentList::getRowHeight(const ComponentListRow& row) const
 	// BTV9: no modo pixel cada linha ganha 8 px de folga (a fonte de 8 px fica apertada)
 	if(Renderer::isPixelMode())
 		height += 8.0f;
+	else
+		height += Math::round(Renderer::getScreenHeight() * 0.012f);
 
 	return height;
 }

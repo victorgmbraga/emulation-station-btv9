@@ -1,5 +1,6 @@
 #include "ResourceManager.h"
 
+#include "renderers/Renderer.h"
 #include "utils/FileSystemUtil.h"
 #include <fstream>
 
@@ -26,6 +27,14 @@ std::string ResourceManager::getResourcePath(const std::string& path) const
 	if((path[0] == ':') && (path[1] == '/'))
 	{
 		std::string test;
+
+		// BTV9: fora do modo pixel, a versão lisa do recurso (resources/lisa), se houver
+		if(!Renderer::isPixelMode() && path.compare(0, 7, ":/lisa/") != 0)
+		{
+			test = Utils::FileSystem::getExePath() + "/resources/lisa/" + &path[2];
+			if(Utils::FileSystem::exists(test))
+				return test;
+		}
 
 		// check in homepath
 		test = Utils::FileSystem::getHomePath() + "/.emulationstation/resources/" + &path[2];

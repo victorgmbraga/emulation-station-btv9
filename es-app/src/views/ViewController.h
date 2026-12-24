@@ -10,6 +10,7 @@
 class IGameListView;
 class SystemData;
 class SystemView;
+class VitrineView;
 
 // Used to smoothly transition the camera between multiple views (e.g. from system to system, from gamelist to gamelist).
 class ViewController : public GuiComponent
@@ -74,6 +75,7 @@ public:
 
 	std::shared_ptr<IGameListView> getGameListView(SystemData* system);
 	std::shared_ptr<SystemView> getSystemListView();
+	std::shared_ptr<GuiComponent> getHomeView(); // BTV9: a vitrine ou o carrossel, conforme a opção Interface
 	void removeGameListView(SystemData* system);
 
 private:
@@ -86,6 +88,7 @@ private:
 	std::shared_ptr<GuiComponent> mCurrentView;
 	std::map< SystemData*, std::shared_ptr<IGameListView> > mGameListViews;
 	std::shared_ptr<SystemView> mSystemListView;
+	std::shared_ptr<VitrineView> mVitrineView;
 
 	Transform4x4f mCamera;
 	float mFadeOpacity;

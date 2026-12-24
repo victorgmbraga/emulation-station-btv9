@@ -38,6 +38,10 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/gamelist/ISimpleGameListView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/SystemView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/ViewController.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/vitrine/Capas.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/vitrine/Vitrine.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/vitrine/VitrineGridView.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/vitrine/VitrineView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/UIModeController.h
 
     # Animations
@@ -81,6 +85,10 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/gamelist/ISimpleGameListView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/SystemView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/ViewController.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/vitrine/Capas.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/vitrine/Vitrine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/vitrine/VitrineGridView.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/vitrine/VitrineView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/UIModeController.cpp
 )
 

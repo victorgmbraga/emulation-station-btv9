@@ -14,14 +14,15 @@
 class TextCache;
 
 // BTV9: no modo pixel os menus usam 8 px (itens) e 16 px (titulos)
-#define FONT_SIZE_MINI (Renderer::isPixelMode() ? 8u : (unsigned int)(0.030f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
-#define FONT_SIZE_SMALL (Renderer::isPixelMode() ? 8u : (unsigned int)(0.035f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
-#define FONT_SIZE_MEDIUM (Renderer::isPixelMode() ? 8u : (unsigned int)(0.045f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
-#define FONT_SIZE_LARGE (Renderer::isPixelMode() ? 16u : (unsigned int)(0.085f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
+#define FONT_SIZE_MINI (Renderer::isPixelMode() ? 8u : (unsigned int)(0.026f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
+#define FONT_SIZE_SMALL (Renderer::isPixelMode() ? 8u : (unsigned int)(0.028f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
+#define FONT_SIZE_MEDIUM (Renderer::isPixelMode() ? 8u : (unsigned int)(0.037f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
+#define FONT_SIZE_LARGE (Renderer::isPixelMode() ? 16u : (unsigned int)(0.056f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
 
-// BTV9: fonte retrô (Press Start 2P, SIL OFL 1.1 — ver resources/PressStart2P-OFL.txt)
-#define FONT_PATH_LIGHT ":/PressStart2P-Regular.ttf"
-#define FONT_PATH_REGULAR ":/PressStart2P-Regular.ttf"
+// BTV9: fonte retrô no modo pixel (Press Start 2P) e lisa na vitrine (Figtree); as duas são SIL OFL 1.1,
+// ver resources/PressStart2P-OFL.txt e resources/Figtree-OFL.txt
+#define FONT_PATH_REGULAR (Renderer::isPixelMode() ? ":/PressStart2P-Regular.ttf" : ":/Figtree-Medium.ttf")
+#define FONT_PATH_LIGHT FONT_PATH_REGULAR
 
 enum Alignment
 {

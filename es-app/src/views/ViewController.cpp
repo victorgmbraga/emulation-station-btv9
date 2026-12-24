@@ -8,6 +8,9 @@
 #include "views/gamelist/BasicGameListView.h"
 #include "views/gamelist/IGameListView.h"
 #include "views/SystemView.h"
+#include "views/vitrine/Vitrine.h"
+#include "views/vitrine/VitrineGridView.h"
+#include "views/vitrine/VitrineView.h"
 #include "views/UIModeController.h"
 #include "FileFilterIndex.h"
 #include "Log.h"
@@ -98,11 +101,12 @@ void ViewController::goToSystemView(SystemData* system)
 	mState.viewing = SYSTEM_SELECT;
 	mState.system = system;
 
-	auto systemList = getSystemListView();
-	systemList->setPosition(getSystemId(system) * (float)Renderer::getScreenWidth(), systemList->getPosition().y());
+	auto home = getHomeView();
+	home->setPosition(getSystemId(system) * (float)Renderer::getScreenWidth(), home->getPosition().y());
 
-	systemList->goToSystem(system, false);
-	mCurrentView = systemList;
+	if(!Vitrine::ativa())
+		getSystemListView()->goToSystem(system, false);
+	mCurrentView = home;
 	mCurrentView->onShow();
 	PowerSaver::setState(true);
 
@@ -130,7 +134,7 @@ void ViewController::goToGameList(SystemData* system)
 	if(mState.viewing == SYSTEM_SELECT)
 	{
 		// move system list
-		auto sysList = getSystemListView();
+		auto sysList = getHomeView();
 		float offX = sysList->getPosition().x();
 		int sysId = getSystemId(system);
 		sysList->setPosition(sysId * (float)Renderer::getScreenWidth(), sysList->getPosition().y());
@@ -238,8 +242,11 @@ std::shared_ptr<IGameListView> ViewController::getGameListView(SystemData* syste
 	//if we didn't, make it, remember it, and return it
 	std::shared_ptr<IGameListView> view;
 
-	// BTV9: só existe a lista básica (sem imagens nem vídeos)
-	view = std::shared_ptr<IGameListView>(new BasicGameListView(mWindow, system->getRootFolder()));
+	// BTV9: a grade da vitrine ou a lista básica (sem vídeos)
+	if(Vitrine::ativa())
+		view = std::shared_ptr<IGameListView>(new VitrineGridView(mWindow, system->getRootFolder()));
+	else
+		view = std::shared_ptr<IGameListView>(new BasicGameListView(mWindow, system->getRootFolder()));
 
 	view->setTheme(system->getTheme());
 
@@ -251,6 +258,19 @@ std::shared_ptr<IGameListView> ViewController::getGameListView(SystemData* syste
 
 	mGameListViews[system] = view;
 	return view;
+}
+
+std::shared_ptr<GuiComponent> ViewController::getHomeView()
+{
+	if(!Vitrine::ativa())
+		return getSystemListView();
+	if(!mVitrineView)
+	{
+		mVitrineView = std::shared_ptr<VitrineView>(new VitrineView(mWindow));
+		addChild(mVitrineView.get());
+		mVitrineView->setPosition(0, (float)Renderer::getScreenHeight());
+	}
+	return mVitrineView;
 }
 
 std::shared_ptr<SystemView> ViewController::getSystemListView()
@@ -312,6 +332,16 @@ void ViewController::render(const Transform4x4f& parentTrans)
 
 	// Keep track of UI mode changes.
 	UIModeController::getInstance()->monitorUIMode();
+
+	// BTV9: a vitrine desenha direto na tela e só a visão atual
+	if(Vitrine::ativa())
+	{
+		if(mCurrentView)
+			mCurrentView->render(trans);
+		if(mWindow->peekGui() == this)
+			mWindow->renderHelpPromptsEarly();
+		return;
+	}
 
 	// draw systemview
 	getSystemListView()->render(trans);
@@ -430,7 +460,8 @@ void ViewController::reloadAll(bool themeChanged)
 
 	// Rebuild SystemListView
 	mSystemListView.reset();
-	getSystemListView();
+	mVitrineView.reset();
+	getHomeView();
 
 	// update mCurrentView since the pointers changed
 	if(mState.viewing == GAME_LIST)
@@ -440,8 +471,9 @@ void ViewController::reloadAll(bool themeChanged)
 	{
 		SystemData* system = mState.getSystem();
 		goToSystemView(SystemData::sSystemVector.front());
-		mSystemListView->goToSystem(system, false);
-		mCurrentView = mSystemListView;
+		if(!Vitrine::ativa())
+			mSystemListView->goToSystem(system, false);
+		mCurrentView = getHomeView();
 	}else{
 		goToSystemView(SystemData::sSystemVector.front());
 	}
@@ -456,6 +488,8 @@ std::vector<HelpPrompt> ViewController::getHelpPrompts()
 		return prompts;
 
 	prompts = mCurrentView->getHelpPrompts();
+	if(Vitrine::ativa())
+		return prompts;
 	if(!(UIModeController::getInstance()->isUIModeKid() && Settings::getInstance()->getBool("DisableKidStartMenu")))
 		prompts.push_back(HelpPrompt("start", "menu"));
 

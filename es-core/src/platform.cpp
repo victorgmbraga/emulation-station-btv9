@@ -67,6 +67,11 @@ void touch(const std::string& filename)
 #endif
 }
 
+bool restartRequested()
+{
+	return quitMode == QuitMode::RESTART;
+}
+
 void processQuitMode()
 {
 	switch (quitMode)

@@ -145,6 +145,19 @@ void GuiMenu::openUISettings()
 		PowerSaver::updateTimeouts();
 	});
 
+	// BTV9: vitrine (1080p, estilo TV box) ou carrossel em pixel art; a resolução só muda reiniciando o ES
+	auto vitrine = std::make_shared<SwitchComponent>(mWindow);
+	vitrine->setState(Settings::getInstance()->getString("Interface") == "vitrine");
+	s->addWithLabel("ESTILO TV BOX (REINICIA O MENU)", vitrine);
+	s->addSaveFunc([vitrine] {
+		const std::string nova = vitrine->getState() ? "vitrine" : "classica";
+		if(nova == Settings::getInstance()->getString("Interface"))
+			return;
+		Settings::getInstance()->setString("Interface", nova);
+		Scripting::fireEvent("quit");
+		quitES(QuitMode::RESTART);
+	});
+
 	// BTV9: "troca rápida de sistema" e "transições do carrossel" sempre desligadas
 
 	// Optionally ignore leading articles when sorting game titles

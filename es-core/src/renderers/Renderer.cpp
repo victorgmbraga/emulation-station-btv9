@@ -94,7 +94,8 @@ namespace Renderer
 
 		// BTV9: modo pixel. A interface é desenhada num buffer de PixelHeight linhas
 		// (largura proporcional à tela) e ampliada por um fator inteiro sem suavização.
-		const int pixelHeight = Settings::getInstance()->getInt("PixelHeight");
+		// A vitrine desenha na resolução da tela, com letra lisa.
+		const int pixelHeight = Settings::getInstance()->getString("Interface") == "vitrine" ? 0 : Settings::getInstance()->getInt("PixelHeight");
 		if(pixelHeight > 0 && pixelHeight < windowHeight && !Settings::getInstance()->getInt("ScreenWidth") && !Settings::getInstance()->getInt("ScreenHeight"))
 		{
 			pixelMode     = true;
